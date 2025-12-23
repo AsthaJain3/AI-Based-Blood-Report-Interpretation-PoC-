@@ -1,0 +1,14 @@
+[Unit]
+Description=Blood Report Frontend (React SPA)
+After=network.target
+
+[Service]
+User=ajain
+Group=ajain
+WorkingDirectory=/home/ajain/app/frontend
+Environment="PATH=/home/ajain/.local/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/usr/bin/python3 serve_spa.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
