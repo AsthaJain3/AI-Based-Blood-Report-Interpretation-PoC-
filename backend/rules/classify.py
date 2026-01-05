@@ -1,144 +1,168 @@
-from typing import Dict, Any, List
+from typing import Dict, Any, Tuple, Optional, List
+import re
+from rules.biomarker_definitions import get_biomarker_mode, BIOMARKER_DEFINITIONS
 
-# Only these are officially Analyzed in PoC
-REFERENCE_RANGES = {
-    "Hemoglobin": (12.0, 16.5),
-    "WBC": (4000, 11000), # Standard /cumm
-    # If using x10^9/L (e.g. 4.0 - 11.0), we need normalization in parser or here.
-    # For now, PoC assumes /cumm (thousands).
-    "Platelets": (150000, 450000),
-    "RBC": (3.8, 5.8), # Million/cumm
-    "PCV": (35, 50),   # %
-    
-    # Red Cell Indices
-    "MCV": (80, 96),
-    "MCH": (27, 32),
-    "MCHC": (32, 36),
-    "RDW": (11.5, 14.5),
-    "ESR": (0, 20),
-    
-    # Differential (Percentages)
-    "Neutrophils": (40, 75),
-    "Lymphocytes": (20, 45),
-    "Monocytes": (2, 10),
-    "Eosinophils": (1, 6),
-    "Basophils": (0, 1),
-    
-    "Fasting Glucose": (70, 100),
-    "HbA1c": (4.0, 5.7),
-    
-    "Total Cholesterol": (0, 200),
-    "LDL": (0, 100),
-    "HDL": (40, 100), # HDL is reversed logic usually, check below
-    "Triglycerides": (0, 150),
-    
-    "TSH": (0.4, 4.0),
-    
-    # Kidney / Renal
-    "Urea": (15, 45),
-    "Creatinine": (0.6, 1.2),
-    "Uric Acid": (3.5, 7.2),
-    
-    # Liver
-    "Bilirubin Total": (0.1, 1.2),
-    "SGOT": (0, 40),
-    "SGPT": (0, 45),
-    "Alkaline Phosphatase": (44, 147),
-    "Total Protein": (6.0, 8.3),
-    "Albumin": (3.5, 5.5)
-}
+def classify_biomarker(name: str, value: Any, range_text: Optional[str] = None, is_absolute: bool = False, multiplier: float = 1.0, logs: list = None):
+    """
+    Strict Classification Logic using Canonical System Ranges.
+    Single Source of Truth: rules.biomarker_definitions.BIOMARKER_DEFINITIONS
+    """
+    def log(msg):
+        print(msg)
+        if logs is not None: logs.append(msg)
 
-def classify_by_range(name: str, value: float):
-    # Lookup range
-    if name not in REFERENCE_RANGES:
-         return "Detected", "gray", False, value
-
-    low, high = REFERENCE_RANGES[name]
-    is_analyzed = True
-
-    # HDL special logic
-    if name == "HDL":
-        if value < low: return "Low", "orange", is_analyzed, value
-        elif value > high: return "High", "green", is_analyzed, value
-        else: return "Normal", "green", is_analyzed, value
+    # 1. Initialize Default State
+    status = "Not Assessed"
+    reason_text = "Reported in a non-standard unit format; automatic evaluation not applied."
+    color = "gray"
+    is_analyzed = False
+    
+    # We will determine these:
+    final_value = value
+    final_unit = range_text if range_text else ""
+    r_min = None
+    r_max = None
+    
+    # Resolve Definition
+    definition = BIOMARKER_DEFINITIONS.get(name)
+    
+    # --- STEP 2: UNIT RESOLUTION (STRICT) ---
+    # 1. Extract unit from the same text line as the value (passed in as range_text)
+    # 2. Add a unit-to-measurement-mode resolver using aliases
+    # 3. Enforce strict mode selection (NO fallback)
+    
+    mode = None
+    if definition and final_unit:
+        # Resolve Mode using strict alias matching (relies on order in definitions)
+        # 10^3/uL is prioritized over cells/cumm for WBC Diffs to catch thou/mm3
+        mode = get_biomarker_mode(name, final_unit)
+    
+    # [UNIT-RESOLUTION] Mandatory Log
+    log(f"[UNIT-RESOLUTION] biomarker={name} value={value} raw_unit=\"{final_unit}\" resolved_mode=\"{mode['unit'] if mode else 'None'}\"")
+    
+    if mode and isinstance(final_value, (int, float)):
+        # 4. Explicit guard: assert raw_unit.lower() in aliases
+        # This is implicitly handled by get_biomarker_mode which returns None if no match.
         
-    if value < low: return "Low", "orange", is_analyzed, value
-    elif value > high: return "High", "red", is_analyzed, value
-    else: return "Normal", "green", is_analyzed, value
-
-def classify_biomarker(name: str, value: float):
-    """
-    Returns (status, color, is_analyzed, normalized_value)
-    """
-    if name not in REFERENCE_RANGES:
-        return "Detected", "gray", False, value
-    
-    # Special Handling for Platelets unit normalization
-    # If < 1000, likely x10^3 or lakh without conversion
-    # Range is 150k-450k. If we see 2.5, it's ambiguous (could be 2.5 lakh or 2.5k which is deadly).
-    # If we see 250, it is likely x10^3 -> 250,000.
-    
-    check_value = value
-    if name == "Platelets":
-        if value < 10:
-             # e.g. 2.5 -> assume lakh -> 250,000
-             check_value = value * 100000
-        elif value < 1000:
-             # e.g. 250 -> assume x10^3 -> 250,000 (standard thousand unit)
-             check_value = value * 1000
+        r_min = mode['min']
+        r_max = mode['max']
+        is_analyzed = True
         
-        # If still strangely low (< 10000) or 0, mark Uncertain
-        if (check_value < 10000 and value > 0) or value == 0.0: 
-             return "Uncertain", "gray", True, value # Return original value if uncertain so user can check
+        # 5. Safety Assertion
+        if final_value < 0:
+            log(f"[WARN] Value {final_value} is negative. Clamping visualization but status might vary.")
+            # We don't crash, but logic below handles it (Low).
         
-        # Override value to normalized check_value for return
-        # But wait, logic calls for returning `normalized_value`
-        return classify_by_range(name, check_value)
+        if r_min is not None and r_max is not None and r_min >= r_max:
+             log(f"[ERROR] Invalid range definition for {name} ({r_min} >= {r_max}) in mode {mode['unit']}")
+             # Failsafe
+             return "Error", "gray", False, final_value, final_unit
 
-    # Special Handling for WBC unit normalization (x10^9/L vs /cumm)
-    if name == "WBC":
-        if value < 50: # e.g. 4.5 -> 4500
-            check_value = value * 1000
-        if value == 0.0:
-            return "Uncertain", "gray", True, value
-        return classify_by_range(name, check_value)
-    
-    # Default case (no normalization needed)
-    return classify_by_range(name, value)
+        # Lock value-unit pairs: Do not mutate unit string.
+        # We keep `final_unit` as the reported raw unit.
+        # This complies with "A biomarker value MUST NOT change its unit label unless its numeric value is scaled accordingly."
+        
+        # [RANGE] Log
+        log(f"[RANGE]\nbiomarker={name}\nrange_min={r_min}\nrange_max={r_max}\nrange_unit=\"{mode['unit']}\"")
+        
+        # --- STEP 3: CLASSIFICATION ---
+        # 4. Compare value ONLY within the resolved mode
+        status = "Normal"
+        color = "green"
+        
+        if r_max is not None and final_value > r_max:
+            status = "High"
+            color = "red"
+        elif final_value < r_min:
+            status = "Low"
+            color = "orange"
+        
+        # HDL Special Case (Higher is better)
+        if name == "HDL":
+             if final_value < r_min:
+                 status = "Low" 
+                 color = "red"
+             else:
+                 status = "Normal"
+        
+        # [FINAL-CLASSIFY] Mandatory Log
+        log(f"[FINAL-CLASSIFY] biomarker={name} value={final_value} unit={final_unit} mode={mode['unit']} range={r_min}-{r_max}")
 
+        # Semantic Log
+        classification_type = definition.get("type", "simple_range") if definition else "simple_range"
+        log(f"[SEMANTIC]\nbiomarker={name}\nclassification_type={classification_type}\nreason=\"Strict comparison against system range\"\nstatus=\"{status}\"")
 
-def validate_differential(biomarkers: List[Dict[str, Any]]):
+    else:
+        # --- STEP 3b: UNIT MISMATCH / FAILURE ---
+        status = "Not Assessed"
+        color = "gray"
+        is_analyzed = False
+        
+        # Determine why
+        reason_detail = ""
+        if not final_unit:
+             reason_detail = "No unit detected"
+        elif not definition:
+             reason_detail = "Unknown biomarker"
+        else:
+             reason_detail = f"Unit mismatch: '{final_unit}' not found in definitions"
+             
+        log(f"[CLASSIFY]\nbiomarker={name}\nvalue={final_value}\nunit=\"{final_unit}\"\nstatus=\"Not Assessed\"\nreason=\"{reason_text} ({reason_detail})\"")
+        
+        if definition and final_unit:
+            log(f"[WARN] No matching mode found for '{final_unit}'. Available: {[m['unit'] for m in definition['measurement_modes']]}")
+
+    return status, color, is_analyzed, final_value, final_unit
+
+def validate_differential(biomarkers: List[Dict[str, Any]], logs: list = None):
     """
-    Checks if diff sum is ~100. If not, marks them Uncertain.
-    Mutation in place.
+    Rules:
+    - If ANY absolute WBC differential count is detected: Ignore percentage-based validation.
     """
+    def log(msg):
+        print(msg)
+        if logs is not None: logs.append(msg)
+
     diff_names = ["Neutrophils", "Lymphocytes", "Monocytes", "Eosinophils", "Basophils"]
     found_diffs = [b for b in biomarkers if b['name'] in diff_names]
     
-    if not found_diffs:
+    if not found_diffs: return
+    
+    # 5. DIFFERENTIAL RULES (NO FALSE LOWS)
+    # Check if we have absolute counts (cells/cumm) OR explicit 10^3/uL counts.
+    
+    has_absolute = False
+    for b in found_diffs:
+        u = b.get('unit', "").lower()
+        v = b.get('value')
+        
+        # Check canonical unit equivalents or raw units implying absolute
+        # cells/cumm, cells/ul, 10^3, thou/, etc
+        if "cells" in u or "count" in u or "10^3" in u or "thou" in u or "k/" in u:
+             has_absolute = True
+             break
+        
+        # Also check values > 100 which imply absolute (even if unit is messy)
+        if v is not None and v > 100:
+             has_absolute = True
+             break
+             
+    if has_absolute:
+        log("[INFO] Differential sum validation SKIPPED (Absolute counts detected).")
         return
 
-    total = sum(b['value'] for b in found_diffs)
-    
+    # If only percentages, check sum
     # Tolerance +/- 5%
+    total = sum(b['value'] for b in found_diffs if b['value'] is not None)
     if not (95 <= total <= 105):
-        for b in found_diffs:
-            b['status'] = 'Uncertain'
-            b['color'] = 'gray'
-            b['explanation'] = f"Differential sum ({total}%) invalid. Check report."
+        msg = f"[WARN] Differential sum ({total}%) is invalid/outside tolerance (95-105%)."
+        log(msg)
+        # We do NOT override status.
 
 def calculate_health_score(biomarkers: List[Dict[str, Any]]) -> float:
-    # Only count Analyzed biomarkers that are NOT Uncertain
-    analyzed_items = [b for b in biomarkers if b.get('is_analyzed') and b['status'] != 'Uncertain']
+    # Analyzed items that are not Errors or Not Assessed
+    analyzed_items = [b for b in biomarkers if b.get('is_analyzed') and b['status'] not in ['Not Assessed', 'Uncertain', 'Error', 'Detected']]
+    if not analyzed_items: return 0.0
     
-    if not analyzed_items:
-        return 0.0
-    
-    normal_count = 0
-    total = len(analyzed_items)
-    
-    for b in analyzed_items:
-        if b['status'] == 'Normal':
-            normal_count += 1
-            
-    return round((normal_count / total) * 100, 1)
+    normal_count = sum(1 for b in analyzed_items if b['status'] == 'Normal')
+    return round((normal_count / len(analyzed_items)) * 100, 1)

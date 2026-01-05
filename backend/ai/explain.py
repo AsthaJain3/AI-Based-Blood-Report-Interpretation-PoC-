@@ -43,11 +43,14 @@ Rules by State:
 Output strictly in JSON format: { "biomarker_name": "Explanation string (can include markdown/newlines)", ... }
 """
 
-def generate_explanations(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
+def get_async_client():
+    return openai.AsyncOpenAI()
+
+async def generate_explanations(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
     if not os.getenv("OPENAI_API_KEY"):
         return {b['name']: "AI explanation unavailable (API Key missing)." for b in biomarkers}
 
-    client = openai.OpenAI()
+    client = get_async_client()
     
     # Prepare prompt
     items_str = ", ".join([f"{b['name']}: {b['value']} ({b['status']})" for b in biomarkers])
@@ -60,23 +63,35 @@ def generate_explanations(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
     """
     
     try:
-        response = client.chat.completions.create(
-            model="gpt-4o", # or gpt-3.5-turbo if preferred for speed/cost
+        print("[AI] Requesting Explanations...")
+        response = await client.chat.completions.create(
+            model="gpt-4o", 
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_prompt}
             ],
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
+            timeout=15.0 # 15s timeout
         )
-        
+        print("[AI] Explanations Received.")
         content = response.choices[0].message.content
         explanations = json.loads(content)
         return explanations
     except Exception as e:
-        print(f"AI Error: {e}")
+        print(f"[AI] Error in Explanations: {e}")
         return {b['name']: "Explanation currently unavailable." for b in biomarkers}
 
-def generate_panel_summaries(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
+async def generate_panel_summaries(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
+    if not os.getenv("OPENAI_API_KEY"):
+        return {}
+    
+    # ... (skipping setup logic for brevity in replace block, assuming usage of TargetContent matches uniquely)
+    # Actually need to include setup logic to match TargetContent or just match the try/except block.
+    # The tool requires precise TargetContent.
+    
+    # Let's search for the client creation and try block in generate_panel_summaries
+    
+async def generate_panel_summaries(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]:
     if not os.getenv("OPENAI_API_KEY"):
         return {}
 
@@ -123,41 +138,91 @@ def generate_panel_summaries(biomarkers: List[Dict[str, Any]]) -> Dict[str, str]
     - who_to_consult: Specific doctor title. Note should be encouraging.
     """
     
-    client = openai.OpenAI()
+    client = get_async_client()
     try:
-        response = client.chat.completions.create(
+        print("[AI] Requesting Panel Summaries...")
+        response = await client.chat.completions.create(
             model="gpt-4o",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt_text}
             ],
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
+            timeout=15.0
         )
+        print("[AI] Panel Summaries Received.")
         return json.loads(response.choices[0].message.content)
     except Exception as e:
-        print(f"Panel Summary AI Error: {e}")
+        print(f"[AI] Error in Panel Summary: {e}")
         return {}
 
-def get_summary(health_score: float, biomarkers: List[Dict[str, Any]]) -> str:
-    # We can also use AI for a summary, or simple logic.
-    # For PoC, let's use a simple template to save tokens, or a quick AI call if we want "Plain English".
-    # Let's use AI for consistency if key exists.
+async def get_summary(health_score: float, biomarkers: List[Dict[str, Any]]) -> str:
+    # ... logic ...
     if not os.getenv("OPENAI_API_KEY"):
-        return f"Bio-Report Analysis Complete. Health Score: {health_score}/100. Please review your results below."
-        
-    client = openai.OpenAI()
-    # Filter for AI Summary: Only include Analyzed and non-Uncertain items
+         # ...
+         return f"Bio-Report Analysis Complete. Health Score: {health_score}/100. Please review your results below."
+
+    client = get_async_client()
+    # Filter
     valid_biomarkers = [b for b in biomarkers if b.get('is_analyzed') and b['status'] not in ['Uncertain', 'Detected']]
     abnormal = [b['name'] for b in valid_biomarkers if b['status'] != 'Normal']
     
     try:
-        response = client.chat.completions.create(
+        print("[AI] Requesting Health Summary...")
+        response = await client.chat.completions.create(
             model="gpt-4o",
             messages=[
                 {"role": "system", "content": "Summarize the overall health status based on blood report in 2 sentences. Friendly, encouraging tone. No diagnosis."},
                 {"role": "user", "content": f"Score: {health_score}. Abnormal items: {', '.join(abnormal) if abnormal else 'None'}. Total items: {len(biomarkers)}."}
-            ]
+            ],
+            timeout=10.0
         )
+        print("[AI] Health Summary Received.")
         return response.choices[0].message.content
-    except:
+    except Exception as e:
+        print(f"[AI] Error in Summary: {e}")
         return "Analysis complete."
+
+async def generate_recommendations(biomarkers: List[Dict[str, Any]]) -> Dict[str, List[str]]:
+    if not os.getenv("OPENAI_API_KEY"):
+        return {"diet": ["Eat a balanced diet."], "lifestyle": ["Exercise regularly."]}
+        
+    client = get_async_client()
+    
+    # Identify non-normal biomarkers to focus recommendations
+    abnormal = [f"{b['name']} ({b['status']})" for b in biomarkers if b['status'] not in ['Normal', 'Detected', 'Uncertain']]
+    
+    # If healthy, provide general wellness tips
+    focus_str = f"Abnormal findings: {', '.join(abnormal)}" if abnormal else "All results appear normal. Suggest maintenance tips."
+    
+    prompt = f"""
+    Based on the following blood report findings:
+    {focus_str}
+    
+    Provide:
+    1. 5 Specific food items to ADD to the diet (single words or short phrases, e.g. "Spinach", "Fatty Fish").
+    2. 5 Specific lifestyle changes (short phrases, e.g. "30min Walk Daily", "Reduce Screen Time").
+    
+    Output strictly in JSON format:
+    {{
+        "diet": ["item1", "item2", ...],
+        "lifestyle": ["change1", "change2", ...]
+    }}
+    """
+    
+    try:
+        print("[AI] Requesting Recommendations...")
+        response = await client.chat.completions.create(
+            model="gpt-4o",
+            messages=[
+                {"role": "system", "content": "You are a nutritionist and wellness coach. Output strict JSON."},
+                {"role": "user", "content": prompt}
+            ],
+            response_format={"type": "json_object"},
+            timeout=15.0
+        )
+        print("[AI] Recommendations Received.")
+        return json.loads(response.choices[0].message.content)
+    except Exception as e:
+        print(f"[AI] Error in Recommendations: {e}")
+        return {"diet": ["Dietary advice unavailable."], "lifestyle": ["Lifestyle advice unavailable."]}

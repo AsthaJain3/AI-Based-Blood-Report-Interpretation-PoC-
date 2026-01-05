@@ -1,5 +1,5 @@
 import React from 'react';
-import { History, TrendingUp, TrendingDown, Minus, ArrowRight, CheckCircle, AlertTriangle, Info, XCircle } from 'lucide-react';
+import { History, TrendingUp, TrendingDown, Minus, ArrowRight, CheckCircle, AlertTriangle, Info, XCircle, ChevronDown } from 'lucide-react';
 
 const Comparison = ({ comparisonText }) => {
     // 1. Check for "No previous report"
@@ -43,6 +43,8 @@ const Comparison = ({ comparisonText }) => {
         marginTop: '0.2rem',
         marginLeft: '1.8rem' // Align with text start
     };
+
+    const [openIndex, setOpenIndex] = React.useState(null);
 
     if (isNoReport) {
         return (
@@ -116,13 +118,16 @@ const Comparison = ({ comparisonText }) => {
                             const parts = changeStr.split('|');
 
                             let name = changeStr;
-                            let direction = '';
-                            let outcome = '';
+                            let direction = 'Changed';
+                            let outcome = 'Neutral';
 
                             if (parts.length === 3) {
                                 [name, direction, outcome] = parts;
                             } else {
                                 name = changeStr;
+                                // Basic inference fallback
+                                if (name.toLowerCase().includes('increased')) direction = 'Increased';
+                                if (name.toLowerCase().includes('decreased')) direction = 'Decreased';
                             }
 
                             // 1. Outcome Visuals (Background & Status Icon)
@@ -145,32 +150,87 @@ const Comparison = ({ comparisonText }) => {
                             if (d.includes('increased')) DirIcon = TrendingUp;
                             if (d.includes('decreased')) DirIcon = TrendingDown;
 
-                            // 3. Fallback logic if no pipe parsing (just text match)
-                            if (parts.length !== 3) {
-                                if (name.includes('Increased')) { DirIcon = TrendingUp; bg = '#fee2e2'; color = '#991b1b'; StatusIcon = AlertTriangle; }
-                                if (name.includes('Decreased')) { DirIcon = TrendingDown; bg = '#dbeafe'; color = '#1e40af'; StatusIcon = Info; }
-                            }
+                            const isOpen = openIndex === idx;
 
                             return (
-                                <div key={idx} style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '0.6rem',
-                                    padding: '0.5rem 0.8rem',
-                                    background: bg,
-                                    borderRadius: '8px',
-                                    border: `1px solid ${bg}`,
-                                    fontSize: '0.85rem',
-                                    fontWeight: '600',
-                                    color: color
-                                }} title={`${direction} - ${outcome}`}>
-                                    {/* Outcome Icon */}
-                                    <StatusIcon size={16} strokeWidth={2.5} />
+                                <div key={idx} style={{ position: 'relative' }}>
+                                    <div
+                                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '0.6rem',
+                                            padding: '0.5rem 0.8rem',
+                                            background: bg,
+                                            borderRadius: '8px',
+                                            border: `1px solid ${isOpen ? color : bg}`,
+                                            fontSize: '0.85rem',
+                                            fontWeight: '600',
+                                            color: color,
+                                            cursor: 'pointer',
+                                            transition: 'all 0.2s ease',
+                                            userSelect: 'none'
+                                        }}
+                                    >
+                                        {/* Outcome Icon */}
+                                        <StatusIcon size={16} strokeWidth={2.5} />
 
-                                    <span>{name}</span>
+                                        <span>{name}</span>
 
-                                    {/* Direction Icon (Subtle) */}
-                                    <DirIcon size={14} style={{ opacity: 0.6 }} />
+                                        {/* Chevron Toggle */}
+                                        <ChevronDown
+                                            size={14}
+                                            style={{
+                                                marginLeft: '0.4rem',
+                                                opacity: 0.7,
+                                                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                                                transition: 'transform 0.2s'
+                                            }}
+                                        />
+                                    </div>
+
+                                    {/* Expanded Popover */}
+                                    {isOpen && (
+                                        <div style={{
+                                            position: 'absolute',
+                                            top: 'calc(100% + 8px)',
+                                            left: 0,
+                                            zIndex: 20,
+                                            background: '#fff',
+                                            border: '1px solid var(--border)',
+                                            borderRadius: '12px',
+                                            boxShadow: '0 4px 20px -5px rgba(0,0,0,0.1)',
+                                            padding: '1rem',
+                                            minWidth: '220px',
+                                            animation: 'fadeIn 0.2s ease'
+                                        }}>
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                                {/* Direction Row */}
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
+                                                    <div style={{ padding: '4px', background: '#f8fafc', borderRadius: '6px' }}>
+                                                        <DirIcon size={14} color="#64748b" />
+                                                    </div>
+                                                    <div>
+                                                        <div style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Trend</div>
+                                                        <div style={{ color: 'var(--text-main)', fontWeight: 600 }}>{direction}</div>
+                                                    </div>
+                                                </div>
+
+                                                <div style={{ height: '1px', background: '#f1f5f9' }}></div>
+
+                                                {/* Outcome Row */}
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem' }}>
+                                                    <div style={{ padding: '4px', background: bg, borderRadius: '6px' }}>
+                                                        <StatusIcon size={14} color={color} />
+                                                    </div>
+                                                    <div>
+                                                        <div style={{ fontSize: '0.7rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Analysis</div>
+                                                        <div style={{ color: color, fontWeight: 600 }}>{outcome}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                             );
                         })}

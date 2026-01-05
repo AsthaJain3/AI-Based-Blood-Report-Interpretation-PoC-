@@ -11,8 +11,8 @@ from models.schema import AnalysisResult, Biomarker, UploadResponse
 from ocr.extract_text import extract_text
 from parser.biomarkers import parse_biomarkers
 from parser.patient_details import parse_patient_details
-from rules.classify import classify_biomarker, calculate_health_score, validate_differential, REFERENCE_RANGES
-from ai.explain import generate_explanations, get_summary
+from rules.classify import classify_biomarker, calculate_health_score, validate_differential
+from ai.explain import generate_explanations, get_summary, generate_panel_summaries, generate_recommendations
 from utils.compare import compare_values
 
 app = FastAPI(title="Blood Report AI PoC")
@@ -44,33 +44,56 @@ async def upload_report(file: UploadFile = File(...)):
              raise HTTPException(status_code=400, detail="Invalid file type. Only PDF, JPG, PNG allowed.")
     
     # Read bytes
+    import time
+    t0 = time.time()
+    print(f"[PERF] Starting file read: {file.filename}")
     content = await file.read()
+    t1 = time.time()
+    print(f"[PERF] File read complete ({len(content)} bytes). Time: {t1-t0:.2f}s")
     
+    # DEBUG Logs Container
+    debug_logs = []
+
     # 2. Extract Text
-    text = extract_text(content, file.filename)
+    print(f"[PERF] Starting OCR extraction...")
+    text = extract_text(content, file.filename, logs=debug_logs) # Pass logs
+    t2 = time.time()
+    print(f"[PERF] OCR extraction complete. Time: {t2-t1:.2f}s")
     if not text:
         raise HTTPException(status_code=400, detail="Could not extract text from file.")
         
-    print(f"Extracted Text Preview: {text[:200]}...")
+    # DEBUG Flag
+    DEBUG = True
 
+    if DEBUG:
+        msg = f"[OCR_RAW_TEXT]\n{text}"
+        print(msg)
+        debug_logs.append(msg)
+    
     # 3. Parse Attributes
+    # DEBUG: Write text to file
+    with open("debug_extracted.txt", "w", encoding="utf-8") as f:
+        f.write(text)
+        
     patient_info = parse_patient_details(text)
     print(f"DEBUG: Parsed Patient Info: {patient_info}")
-    raw_biomarkers = parse_biomarkers(text)
+    
+    raw_biomarkers = parse_biomarkers(text, logs=debug_logs) # Pass logs
     
     if not raw_biomarkers:
         # Fallback or empty result
         pass # We return what we found, even if empty
 
     # Explicitly check for Essential Biomarkers (Platelets)
-    # If not found, add dummy entry so UI shows "Uncertain / Not Found" instead of hiding it
+    # If not found, add dummy entry so UI shows "Error" (Data Missing)
     detected_names = [b['name'] for b in raw_biomarkers]
     if "Platelets" not in detected_names:
         raw_biomarkers.append({
             "name": "Platelets",
-            "value": 0.0, # Will be flagged as Uncertain by rules
-            "unit": "lakh/cumm",
-            "category": "CBC"
+            "value": -1.0, # Negative Value Triggers Error
+            "unit": "", 
+            "category": "CBC",
+            "multiplier": 1.0
         })
 
     # 4. Classify & Enrich
@@ -81,13 +104,22 @@ async def upload_report(file: UploadFile = File(...)):
     # inside generate_explanations
     
     # First build basic enriched list without explanation
-    # First build basic enriched list without explanation
     for b in raw_biomarkers:
-        status, color, is_analyzed, normalized_value = classify_biomarker(b['name'], b['value'])
+        # PASS Context (stored in 'unit') as range_text, and multiplier
+        status, color, is_analyzed, normalized_value, final_unit = classify_biomarker(
+            b['name'], 
+            b['value'], 
+            range_text=b['unit'], 
+            is_absolute=b.get('is_abs', False),
+            multiplier=b.get('multiplier', 1.0),
+            logs=debug_logs # Pass logs
+        )
+        
         enriched_biomarkers.append({
             "name": b['name'],
             "value": normalized_value,
-            "unit": b['unit'],
+            "raw_value": b.get('raw_value'),
+            "unit": final_unit, # Use the finalized unit (matches value scaling)
             "category": b['category'],
             "is_analyzed": is_analyzed,
             "status": status,
@@ -96,25 +128,91 @@ async def upload_report(file: UploadFile = File(...)):
         })
         
         # Populate range info for visualization if available
-        if b['name'] in REFERENCE_RANGES:
-            r_min, r_max = REFERENCE_RANGES[b['name']]
-            enriched_biomarkers[-1]['range_min'] = r_min
-            enriched_biomarkers[-1]['range_max'] = r_max
+        # Usage of b.get('mode') from new Parser
+        mode = b.get('mode')
+        if mode:
+            enriched_biomarkers[-1]['range_min'] = mode['min']
+            enriched_biomarkers[-1]['range_max'] = mode['max']
+        else:
+             enriched_biomarkers[-1]['range_min'] = None
+             enriched_biomarkers[-1]['range_max'] = None
         
     # Validate differential sum
-    validate_differential(enriched_biomarkers)
+    validate_differential(enriched_biomarkers, logs=debug_logs)
         
-    # generate explanations
-    explanations = generate_explanations(enriched_biomarkers)
-    for b in enriched_biomarkers:
-        b['explanation'] = explanations.get(b['name'], "No explanation available.")
-
     # 5. Calculation
     health_score = calculate_health_score(enriched_biomarkers)
-    summary = get_summary(health_score, enriched_biomarkers)
+
+    # 6. Parallel AI Tasks
+    # FEATURE FLAG: Disable AI by default to debug latency/hanging issues
+    ENABLE_AI = True # Enabled for production/testing
     
-    # 6. Comparison
-    # 6. Comparison
+    explanations = {}
+    summary = ""
+    panel_summaries = {}
+    recs = {"diet": [], "lifestyle": []}
+
+    import asyncio
+
+    if ENABLE_AI:
+        try:
+            debug_logs.append("[AI] Starting parallel generation...")
+            print("[AI] Starting parallel generation...")
+            
+            # Create coroutines
+            task_explanations = generate_explanations(enriched_biomarkers)
+            task_summary = get_summary(health_score, enriched_biomarkers)
+            task_panels = generate_panel_summaries(enriched_biomarkers)
+            task_recs = generate_recommendations(enriched_biomarkers)
+            
+            # Await all with return_exceptions=True to prevent one failure crashing all
+            results = await asyncio.gather(
+                task_explanations,
+                task_summary,
+                task_panels,
+                task_recs,
+                return_exceptions=True
+            )
+            
+            # Unpack and handle errors
+            explanations = results[0] if not isinstance(results[0], Exception) else {}
+            summary = results[1] if not isinstance(results[1], Exception) else "AI Summary Failed."
+            panel_summaries = results[2] if not isinstance(results[2], Exception) else {}
+            recs = results[3] if not isinstance(results[3], Exception) else {"diet": [], "lifestyle": []}
+            
+            # Log specific errors if any
+            if isinstance(results[0], Exception): 
+                msg = f"[AI] Explanations Task Failed: {results[0]}"
+                print(msg)
+                debug_logs.append(msg)
+            if isinstance(results[1], Exception):
+                msg = f"[AI] Summary Task Failed: {results[1]}"
+                print(msg)
+                debug_logs.append(msg)
+            if isinstance(results[2], Exception):
+                msg = f"[AI] Panels Task Failed: {results[2]}"
+                print(msg)
+                debug_logs.append(msg)
+            if isinstance(results[3], Exception):
+                msg = f"[AI] Recs Task Failed: {results[3]}"
+                print(msg)
+                debug_logs.append(msg)
+
+            debug_logs.append("[AI] Parallel generation complete.")
+            print("[AI] Parallel generation complete.")
+        except Exception as e:
+            msg = f"[AI] FATAL ERROR in gather: {e}"
+            print(msg)
+            debug_logs.append(msg)
+            import traceback
+            traceback.print_exc()
+    else:
+        msg = "[AI] SKIPPED (Enable via ENABLE_AI=true env var)"
+        print(msg)
+        debug_logs.append(msg)
+        summary = "AI Analysis Skipped (Disabled)."
+    
+    # 7. Comparison
     comparison_text = "No previous report found."
     if HISTORY:
         last_report = HISTORY[-1]
@@ -151,21 +249,15 @@ async def upload_report(file: UploadFile = File(...)):
              elif curr_status != 'Normal' and prev_status == 'Normal':
                  outcome = "Worsened"
              elif curr_status == 'Normal' and prev_status == 'Normal':
-                 outcome = "Stable" # Should be caught by % check usually, but if large change within normal...
-                 # If large change within normal, arguably just "Changed" but user wants clinical impact. 
-                 # Let's call it "Normal Variance" or just skip if we want to focus on abnormalities.
-                 # User request: "Compare previous and current... Determine... closer/further from normal"
-                 # If both normal, improvement is moot. Let's skip.
+                 outcome = "Stable"
                  continue
              else:
                  # Both Abnormal. Check distances.
-                 # Get Ref Range
                  r_min = curr.get('range_min')
                  r_max = curr.get('range_max')
                  
-                 # If we don't have range on the object, try look up (Redundancy)
-                 if r_min is None and curr['name'] in REFERENCE_RANGES:
-                     r_min, r_max = REFERENCE_RANGES[curr['name']]
+                 if r_min is None:
+                     pass # No range available to compare distance
                      
                  if r_min is not None and r_max is not None:
                      def get_dist(v, mn, mx):
@@ -183,9 +275,8 @@ async def upload_report(file: UploadFile = File(...)):
                      else:
                          outcome = "Still Abnormal"
                  else:
-                     outcome = "Still Abnormal" # Unknown range
+                     outcome = "Still Abnormal"
              
-             # Format: "Name|Direction|Outcome"
              changes_list.append(f"{curr['name']}|{direction}|{outcome}")
         
         if changes_list:
@@ -193,9 +284,27 @@ async def upload_report(file: UploadFile = File(...)):
         else:
             comparison_text = "No significant changes from last report."
 
-    # Generate Panel Summaries
-    from ai.explain import generate_panel_summaries
-    panel_summaries = generate_panel_summaries(enriched_biomarkers)
+    # Apply explanations to biomarkers
+    for b in enriched_biomarkers:
+        if b['status'] == 'Error':
+             b['explanation'] = "Data Error: Value missing or invalid format. Please verify manually."
+        else:
+             b['explanation'] = explanations.get(b['name'], "No explanation available.")
+
+        # [UI_PAYLOAD] Log
+        import json
+        payload_log = {
+            "name": b['name'],
+            "value": b['value'],
+            "unit": b['unit'],
+            "status": b['status'],
+            "category": b['category']
+        }
+        msg_payload = f"[UI_PAYLOAD]\n{json.dumps(payload_log, indent=2)}"
+        print(msg_payload)
+        debug_logs.append(msg_payload)
+        
+    print(f"DEBUG: Recommendations generated: {recs}")
 
     # Convert to Pydantic models
     final_biomarkers = [Biomarker(**b) for b in enriched_biomarkers]
@@ -205,9 +314,11 @@ async def upload_report(file: UploadFile = File(...)):
         health_score=health_score,
         summary=summary,
         panel_summaries=panel_summaries,
+        recommendations=recs,
         comparison=comparison_text,
         raw_text=text,
-        patient_details=patient_info
+        patient_details=patient_info,
+        debug_logs=debug_logs # Add logs to result
     )
     
     # Store history

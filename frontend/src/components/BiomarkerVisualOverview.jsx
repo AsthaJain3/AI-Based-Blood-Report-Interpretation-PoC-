@@ -79,7 +79,7 @@ const VisualCard = ({ item }) => {
     // Severity Logic
     let severity = 'normal';
     if (status === 'High' || status === 'Low') severity = 'critical';
-    else if (status === 'Uncertain') severity = 'attention';
+    else if (status === 'Uncertain') severity = 'not_assessed';
 
     // Styles Map
     const styles = {
@@ -89,7 +89,7 @@ const VisualCard = ({ item }) => {
             icon: CheckCircle,
             label: 'OPTIMAL'
         },
-        attention: {
+        attention: { // Kept for other generic 'Attention' states if any exist
             headerBg: '#fef9c3', // Yellow-100
             textColor: '#713f12', // Yellow-900
             icon: Info,
@@ -100,12 +100,18 @@ const VisualCard = ({ item }) => {
             textColor: '#7f1d1d', // Red-900
             icon: AlertTriangle,
             label: status.toUpperCase() // "HIGH" or "LOW" mostly
+        },
+        not_assessed: {
+            headerBg: '#f1f5f9', // Slate-100
+            textColor: '#64748b', // Slate-500
+            icon: Info,
+            label: 'NOT ASSESSED'
         }
     };
 
     const s = styles[severity];
     const Icon = s.icon;
-    const label = severity === 'critical' ? status.toUpperCase() : s.label;
+    const label = (severity === 'critical') ? status.toUpperCase() : s.label;
 
     return (
         <div className="card hover-lift" style={{
@@ -146,16 +152,26 @@ const VisualCard = ({ item }) => {
                 </h4>
 
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', marginTop: 'auto' }}>
-                    <span style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text-main)' }}>{value}</span>
+                    <span style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text-main)' }}>
+                        {status === 'Uncertain' && (value === 0.0 || value === null) ? "?" : value}
+                    </span>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{unit}</span>
                 </div>
 
                 <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                    Range: {range_min !== undefined ? `${range_min} - ${range_max}` : 'N/A'}
+                    Range: {range_min !== undefined && range_min !== null ? `${range_min} - ${range_max}` : (status === 'Uncertain' ? 'Not Applicable' : 'N/A')}
                 </div>
 
-                {/* Horizontal Range Visualization */}
-                <HorizontalRangeBar value={value} min={range_min} max={range_max} status={status} />
+                {status === 'Uncertain' && (
+                    <div style={{ fontSize: '0.7rem', color: '#94a3b8', fontStyle: 'italic', marginTop: '0.5rem', lineHeight: '1.3' }}>
+                        Reported in a non-standard unit format; automatic evaluation not applied.
+                    </div>
+                )}
+
+                {/* Horizontal Range Visualization - Only if we have valid ranges */}
+                {(range_min !== null && range_max !== null && range_min !== undefined) && (
+                    <HorizontalRangeBar value={value} min={range_min} max={range_max} status={status} />
+                )}
             </div>
         </div>
     );

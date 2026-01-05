@@ -1,0 +1,284 @@
+.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:37:19PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. 3,4,5,6 and 8, Ground Floor, Garcha
+PH. 9826308119, 9300610430 Complex, Jail Road, Kutchery Chowk,
+Raipur, Chhattisgarh - 492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+SwasthFit Super 4
+GLUCOSE, FASTING
+(Hexokinase)
+Glucose Fasting 86.82 mg/dL 70.00 - 100.00
+VITAMIN B12
+(ECLIA)
+Vitamin B12; Cyanocobalamin 224.40 pg/mL 211.00 - 946.00
+Notes
+1. Interpretation of the result should be considered in relation to clinical circumstances.
+2. It is recommended to consider supplementary testing with plasma Methylmalonic acid (MMA) or
+plasma homocysteine levels to determine biochemical cobalamin deficiency in presence of clinical
+suspicion of deficiency but indeterminate levels. Homocysteine levels are more sensitive but MMA is
+more specific
+3. False increase in Vitamin B12 levels may be observed in patients with intrinsic factor blocking
+antibodies, MMA measurement should be considered in such patients
+4. The concentration of Vitamin B12 obtained with different assay methods cannot be used
+interchangeably due to differences in assay methods and reagent specificity
+VITAMIN D, 25 - HYDROXY, SERUM
+(ECLIA)
+Vitamin D, 25 Hydroxy 14.07 nmol/L 75.00 - 250.00
+Interpretation
+------------------------------------------------------------------------------------------------
+| LEVEL | REFERENCE RANGE IN nmol/L| COMMENTS |
+|---------------|--------------------------|-----------------------------------------------------|
+| Deficient | < 50 | High risk for developing bone disease |
+|---------------|--------------------------|-----------------------------------------------------|
+| Insufficient | 50-74 | Vitamin D concentration which normalizes |
+| | | Parathyroid hormone concentration |
+|---------------|--------------------------|-----------------------------------------------------|
+| Sufficient | 75-250 | Optimal concentration for maximal health benefit |
+|---------------|--------------------------|-----------------------------------------------------|
+| Potential | * >2540 8 8 | Hi4gh ris6k for 4toxic7 effec3ts 6 * |
+Page 1 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:37:19PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. 3,4,5,6 and 8, Ground Floor, Garcha
+PH. 9826308119, 9300610430 Complex, Jail Road, Kutchery Chowk,
+Raipur, Chhattisgarh - 492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+| intoxication | | |
+------------------------------------------------------------------------------------------------
+Note
+· The assay measures both D2 (Ergocalciferol) and D3 (Cholecalciferol) metabolites of vitamin D.
+· 25 (OH)D is influenced by sunlight, latitude, skin pigmentation, sunscreen use and hepatic function.
+· Optimal calcium absorption requires vitamin D 25 (OH) levels exceeding 75 nmol/L.
+· It shows seasonal variation, with values being 40-50% lower in winter than in summer.
+· Levels vary with age and are increased in pregnancy.
+· A new test Vitamin D, Ultrasensitive by LC-MS/MS is also available
+THYROID PROFILE,TOTAL, SERUM
+(ECLIA)
+T3, Total 1.33 ng/mL 0.91 - 2.20
+T4, Total 8.08 µg/dL 5.91 - 13.20
+TSH 2.29 µIU/mL 0.51 - 4.30
+Note
+1. TSH levels are subject to circadian variation, reaching peak levels between 2 - 4.a.m. and at a
+minimum between 6-10 pm . The variation is of the order of 50% . hence time of the day has
+influence on the measured serum TSH concentrations.
+2. Alteration in concentration of Thyroid hormone binding protein can profoundly affect Total T3 and/or
+Total T4 levels especially in pregnancy and in patients on steroid therapy.
+3. Unbound fraction ( Free,T4 /Free,T3) of thyroid hormone is biologically active form and correlate
+more closely with clinical status of the patient than total T4/T3 concentration
+4. Values <0.03 uIU/mL need to be clinically correlated due to presence of a rare TSH variant in
+some individuals
+*488464736*
+Page 2 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:37:53PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW C/O Modern Pathology Lab, Shop No
+SHANTINAGAR IN FRONT OF SBI BANK 3,4,5,6 and 8, Ground Floor, Garcha
+RAIPUR-492001 C.G. Complex, Jail Road, Kutchery Chowk,
+PH. 9826308119, 9300610430 Raipur, Chhattisgarh - 492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+HbA1c
+(HPLC, NGSP Certified)
+HbA1c 5.2 % 4.00 - 5.60
+Estimated average glucose (eAG) 103 mg/dL
+Interpretation
+HbA1c result is suggestive of non diabetic adults (>=18 years)/ well controlled Diabetes in a known Diabetic
+Interpretation as per American Diabetes Association (ADA) Guidelines
+------------------------------------------------------------------------------------------
+| Reference Group | Non diabetic | At risk | Diagnosing | Therapeutic goals |
+| | adults >=18 years | (Prediabetes) | Diabetes | for glycemic control |
+| ----------------|-------------------|---------------|-------------|----------------------|
+| HbA1c in % | 4.0-5.6 | 5.7-6.4 | >= 6.5 | <7.0 |
+------------------------------------------------------------------------------------------
+Note: Presence of Hemoglobin variants and/or conditions that affect red cell turnover must be considered,
+particularly when the HbA1C result does not correlate with the patient’s blood glucose levels.
+---------------------------------------------------------------------------------
+| FACTORS THAT INTERFERE WITH HbA1C | FACTORS THAT AFFECT INTERPRETATION |
+| MEASUREMENT | OF HBA1C RESULTS |
+|--------------------------------------|------------------------------------------|
+| Hemoglobin variants,elevated fetal | Any condition that shortens erythrocyte |
+| hemoglobin (HbF) and chemically | survival or decreases mean erythrocyte |
+| modified derivatives of hemoglobin | age (e.g.,recovery from acute blood loss,|
+| (e.g. carbamylated Hb in patients | hemolytic anemia, HbSS, HbCC, and HbSC) |
+| with renal failure) can affect the | will falsely lower HbA1c test results |
+| accuracy of HbA1c measurements | regardless of the assay method used.Iron |
+| | deficiency anemia is associated with |
+| | higher HbA1c |
+---------------------------------------------------------------------------------
+*488464736*
+Page 3 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:38:15PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No 3,4,5,6
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. and 8, Ground Floor, Garcha Complex, Jail
+PH. 9826308119, 9300610430 Road, Kutchery Chowk, Raipur, Chhattisgarh -
+492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+COMPLETE BLOOD COUNT
+(Photometry, Electrical Impedance, Optical/Impedance & Calculated)
+Hemoglobin 15.87 g/dL 13.00 - 17.00
+Packed Cell Volume (PCV) 49.90 % 40.00 - 50.00
+RBC Count 5.39 mill/mm3 4.50 - 5.50
+MCV 92.60 fL 83.00 - 101.00
+Mentzer Index 17.2
+MCH 29.40 pg 27.00 - 32.00
+MCHC 31.80 g/dL 31.50 - 34.50
+Red Cell Distribution Width (RDW) 14.20 % 11.60 - 14.00
+Total Leukocyte Count (TLC) 7.25 thou/mm3 4.00 - 10.00
+Differential Leucocyte Count (DLC)
+Segmented Neutrophils 37.60 % 40.00 - 80.00
+Lymphocytes 54.67 % 20.00 - 40.00
+Monocytes 6.37 % 2.00 - 10.00
+Eosinophils 1.17 % 1.00 - 6.00
+Basophils 0.19 % <2.00
+Absolute Leucocyte Count
+Neutrophils 2.73 thou/mm3 2.00 - 7.00
+Lymphocytes 3.96 thou/mm3 1.00 - 3.00
+Monocytes 0.46 thou/mm3 0.20 - 1.00
+Eosinophils 0.08 thou/mm3 0.02 - 0.50
+*488464736*
+Page 4 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:38:15PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No 3,4,5,6
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. and 8, Ground Floor, Garcha Complex, Jail
+PH. 9826308119, 9300610430 Road, Kutchery Chowk, Raipur, Chhattisgarh -
+492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+Basophils 0.01 thou/mm3 0.02 - 0.10
+Platelet Count 190 thou/mm3 150.00 - 410.00
+Mean Platelet Volume 11.6 fL 6.5 - 12.0
+Comment
+In anaemic conditions Mentzer index is used to differentiate Iron Deficiency Anaemia from Beta- Thalassemia
+trait. If Mentzer Index value is >13, there is probability of Iron Deficiency Anaemia. A value <13 indicates likelihood
+of Beta- Thalassemia trait and Hb HPLC is advised to rule out the Thalassemia trait.
+Note
+1. As per the recommendation of International council for Standardization in Hematology, the differential
+leucocyte counts are additionally being reported as absolute numbers of each cell in per unit volume of
+blood
+2. Test conducted on EDTA whole blood
+*488464736*
+Page 5 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:38:39PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No 3,4,5,6
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. and 8, Ground Floor, Garcha Complex, Jail
+PH. 9826308119, 9300610430 Road, Kutchery Chowk, Raipur, Chhattisgarh
+- 492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+URINE EXAMINATION, ROUTINE
+Gross Examination
+Colour Yellow Pale yellow
+(Visual Examination)
+Specific Gravity 1.020 1.001 - 1.030
+(Pre-treated polymeric Ion Exchange resin)
+pH 6 5.0 - 8.0
+(Double Indicator)
+Proteins Negative Negative
+(Tetra Bromophenol)
+Glucose Negative Negative
+(Glucose oxidase peroxidase chromogen reaction)
+Ketones Negative Negative
+(Sodium Nitroprusside)
+Bilirubin Negative Negative
+(Diazonium salt)
+Urobilinogen Normal Normal
+(Diazonium salt)
+Blood Negative Negative
+(Tetramethyl benzidine)
+Leucocyte Esterase Negative Negative
+(Carboxylic acid ester diazonium salt)
+Nitrite Negative Negative
+(Sulfananic acid Tetrahydro benzol)
+Microscopy
+R.B.C. Negative 0-2 RBC/hpf
+(Light microscopy)
+Pus Cells 3-4 WBC/HPF 0-5 WBC / hpf
+(Light microscopy)
+Epithelial Cells 5-7 Epi cells/hpf 0-5 Epi cells/hpf
+(Light microscopy)
+Casts None seen None seen/Lpf
+(Light microscopy)
+Crystals None seen None seen
+(Light microscopy)
+Others Bacteria present.
+(Light microscopy)
+*488464736*
+Page 6 of 7.
+Name : Mr. TEJASV JAIN
+Lab No. : 488464736 Age : 19 Years
+Ref By : Self Gender : Male
+Collected : 14/8/2025 12:51:00PM Reported : 14/8/2025 6:38:39PM
+A/c Status : P Report Status : Interim
+Collected at : R U HI AGARWAL-RAIPUR CC 5 Processed at : L P L RAIPUR
+DISHA COLLEGE COMPLEX NEW SHANTINAGAR C/O Modern Pathology Lab, Shop No 3,4,5,6
+IN FRONT OF SBI BANK RAIPUR-492001 C.G. and 8, Ground Floor, Garcha Complex, Jail
+PH. 9826308119, 9300610430 Road, Kutchery Chowk, Raipur, Chhattisgarh
+- 492001
+Test Report
+Test Name Results Units Bio. Ref. Interval
+Dr Nalinee Sikarwar
+DCP; DNB, Pathology
+Chief of Laboratory
+Dr Lal PathLabs Ltd
+AHEEEHAPMIIOBJKKMGDOIOLKAKPMFGDONKKPEGLFNGCJOPAHEEEHA
+BNFFFNBPACJPBPBHFOBCBLEGAHFHAHFLBGJLAHJLIOAONPBNFFFNB
+FNCHFDFNIGCLIHLJCEKEGFKBCEHCHJAEAFHCBLHJOAKEHKFCFDHOL
+NLJMIEFNMNKGLFEPPKEBBKKOMGFKOFADIFMKHLNGKNCHHKNAFBHCC
+POJJAMFLEMGDOHBIMEPNMOIJCKPHKDKEMFCPFCGKMFCHHDNKBCDKO
+MILCAFFOEEAOJPDNFAHKJIHGFOJKEEDPOEMFBAGJKBAAEKNKBMLMC
+PIMFAHFHAOBPHDLCHPKCNFJIAHFHAKAKLCNDEINFMCINAHFHAKPEL
+GAOBHAFCHJFBJPPDICOHGHLDDFEFBGDLOKNFCMNDKAKHCHHHCHDLK
+OHDEIIFOENKAJLEEADPALIOKHHGBHKNBPEFEBANEOFCIBACDIHHGP
+LGPHNDFJIMMNEAELADOPONLKKKLGNCKGIKPKBEFLJNKONJKGIGDDK
+BIGJNFFJDJLGPLLIECMKCHPKHKLMNLAOOMNCBHNMPABKLBOAALDMD
+MNNFNNEHCNAFGFIIJDALPGIDAHFHAAAHLCNJAKNOLCKIAHFHACHKP
+APBBBPAPBNCFIHCCEDEJCIGLBCHHFFCFBGMAFFNJMGKFCBDDEFHIJ
+HHHHHHHPHHHPPPPPHPPHHPHHHHPHPHHHPHPHHPHHPPPPPHPPHHHPP
+Result/s to follow:
+LIVER & KIDNEY FUNCTION TEST, LIPID PROFILE, SCREEN
+IMPORTANT INSTRUCTIONS
+ŸTest results released pertain to the specimen submitted.ŸAll test results are dependent on the quality of the sample received by the Laboratory.
+ŸLaboratory investigations are only a tool to facilitate in arriving at a diagnosis and should be clinically correlated by the Referring Physician.ŸReport
+delivery may be delayed due to unforeseen circumstances. Inconvenience is regretted.ŸCertain tests may require further testing at additional cost
+for derivation of exact value. Kindly submit request within 72 hours post reporting.ŸTest results may show interlaboratory variations.ŸThe
+Courts/Forum at Delhi shall have exclusive jurisdiction in all disputes/claims concerning the test(s) & or results of test(s).ŸTest results are not valid
+for medico legal purposes.ŸThis is computer generated medical diagnostic report that has been validated by Authorized Medical
+Practitioner/Doctor.ŸThe report does not need physical signature.
+(#) Sample drawn from outside source.
+If Test results are alarming or unexpected, client is advised to contact the Customer Care immediately for possible remedial action.
+Tel: +91-11-49885050,Fax: - +91-11-2788-2134, E-mail: lalpathlabs@lalpathlabs.com
+*488464736*
+Page 7 of 7

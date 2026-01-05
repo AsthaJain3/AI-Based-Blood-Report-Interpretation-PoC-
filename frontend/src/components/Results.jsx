@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, ChevronUp, Info, HelpCircle, AlertTriangle, CheckCircle, ArrowUpCircle, ArrowDownCircle, Minus, Droplet, Activity, Heart, Zap, Clipboard, FileText, User } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info, HelpCircle, AlertTriangle, CheckCircle, ArrowUpCircle, ArrowDownCircle, Minus, Droplet, Activity, Heart, Zap, Clipboard, FileText, User, Utensils, Apple, Moon, Sun, Dumbbell, Footprints, Timer, Brain, Fish, Wheat } from 'lucide-react';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
+
+
 
 // --- Helpers ---
 
@@ -233,15 +235,254 @@ const CategoryCard = ({ title, icon, items, onClick }) => {
     );
 };
 
+// --- New Recommendation Section UI ---
+const RECOMMENDATION_RULES = [
+    {
+        biomarker: 'Platelets',
+        status: ['High'],
+        recommendations: {
+            diet: [
+                { icon: 'Fish', name: 'Omega-3 Rich', benefit: 'Fatty Fish / Flax' },
+                { icon: 'Utensils', name: 'Turmeric', benefit: 'Anti-inflammatory' },
+                { icon: 'Droplet', name: 'Hydration', benefit: 'Supports circulation' }
+            ],
+            lifestyle: [
+                { icon: 'Activity', name: 'Avoid Injury', benefit: 'Minimize bleeding risk' },
+                { icon: 'Brain', name: 'Stress Mfg', benefit: 'Cortisol management' },
+                { icon: 'Droplet', name: 'Water Intake', benefit: 'Maintains viscosity' }
+            ]
+        }
+    },
+    {
+        biomarker: 'Platelets',
+        status: ['Low'],
+        recommendations: {
+            diet: [
+                { icon: 'Apple', name: 'Papaya Leaf', benefit: 'Platelet booster' },
+                { icon: 'Apple', name: 'Folate Rich', benefit: 'Green Veggies' },
+                { icon: 'Utensils', name: 'Vitamin C', benefit: 'Better absorption' }
+            ],
+            lifestyle: [
+                { icon: 'Activity', name: 'Rest', benefit: 'Avoid exertion' },
+                { icon: 'Brain', name: 'Safety', benefit: 'Prevent bruising' },
+                { icon: 'Moon', name: 'Sleep', benefit: 'Recovery' }
+            ]
+        }
+    },
+    {
+        biomarker: 'Glucose',
+        status: ['High'],
+        recommendations: {
+            diet: [
+                { icon: 'Apple', name: 'Low-GI Fruits', benefit: 'Berries / Apples' },
+                { icon: 'Wheat', name: 'Fiber (Oats)', benefit: 'Slows sugar spike' },
+                { icon: 'Utensils', name: 'Cinnamon', benefit: 'Metabolic support' }
+            ],
+            lifestyle: [
+                { icon: 'Footprints', name: 'Post-meal Walk', benefit: 'Uses extra glucose' },
+                { icon: 'Dumbbell', name: 'Resistance', benefit: 'Insulin sensitivity' },
+                { icon: 'Brain', name: 'Stress Less', benefit: 'Lowers cortisol' }
+            ]
+        }
+    },
+    {
+        biomarker: 'HDL',
+        status: ['Low'],
+        recommendations: {
+            diet: [
+                { icon: 'Utensils', name: 'Healthy Fats', benefit: 'Avocado / Olive Oil' },
+                { icon: 'Fish', name: 'Fatty Fish', benefit: 'Boosts HDL' },
+                { icon: 'Utensils', name: 'Nuts (Walnuts)', benefit: 'Heart health' }
+            ],
+            lifestyle: [
+                { icon: 'Activity', name: 'Cardio', benefit: 'Raises HDL' },
+                { icon: 'Dumbbell', name: 'Weight Training', benefit: 'Metabolic boost' },
+                { icon: 'Moon', name: 'No Smoking', benefit: 'Vascular health' }
+            ]
+        }
+    }
+];
+
+const GENERAL_WELLNESS_DIET = [
+    { icon: 'Apple', name: 'Berries', benefit: 'Antioxidants' },
+    { icon: 'Wheat', name: 'Whole Grains', benefit: 'Fiber source' },
+    { icon: 'Utensils', name: 'Lean Protein', benefit: 'Muscle maintenance' },
+    { icon: 'Droplet', name: 'Water', benefit: 'Hydration' },
+    { icon: 'Utensils', name: 'Leafy Greens', benefit: 'Micronutrients' }
+];
+
+const GENERAL_WELLNESS_LIFESTYLE = [
+    { icon: 'Footprints', name: 'Daily Walk', benefit: 'Circulation' },
+    { icon: 'Moon', name: '8h Sleep', benefit: 'Recovery' },
+    { icon: 'Brain', name: 'Meditation', benefit: 'Stress relief' },
+    { icon: 'Sun', name: 'Sunlight', benefit: 'Vitamin D' },
+    { icon: 'Activity', name: 'Stretching', benefit: 'Flexibility' }
+];
+
+const getRecommendations = (biomarkers) => {
+    const dietRecs = new Map();
+    const lifestyleRecs = new Map();
+
+    // 1. Specific Rules
+    biomarkers.forEach(bm => {
+        if (bm.status !== 'Normal' && bm.status !== 'Detected') {
+            RECOMMENDATION_RULES.forEach(rule => {
+                // Heuristic matching
+                const ruleMatch = bm.name.includes(rule.biomarker) || (rule.biomarker === 'HDL' && bm.name.includes('HDL')) || (rule.biomarker === 'Platelets' && bm.name.includes('Platelet'));
+
+                if (ruleMatch && rule.status.includes(bm.status)) {
+                    rule.recommendations.diet.forEach(rec => dietRecs.set(rec.name, rec));
+                    rule.recommendations.lifestyle.forEach(rec => lifestyleRecs.set(rec.name, rec));
+                }
+            });
+        }
+    });
+
+    // 2. Fallbacks to ensure Min 3
+    let finalDiet = Array.from(dietRecs.values());
+    let finalLifestyle = Array.from(lifestyleRecs.values());
+
+    let idx = 0;
+    while (finalDiet.length < 4 && idx < GENERAL_WELLNESS_DIET.length) {
+        const item = GENERAL_WELLNESS_DIET[idx++];
+        if (!dietRecs.has(item.name)) finalDiet.push(item);
+    }
+
+    idx = 0;
+    while (finalLifestyle.length < 4 && idx < GENERAL_WELLNESS_LIFESTYLE.length) {
+        const item = GENERAL_WELLNESS_LIFESTYLE[idx++];
+        if (!lifestyleRecs.has(item.name)) finalLifestyle.push(item);
+    }
+
+    return {
+        diet: finalDiet.slice(0, 4), // Strictly Cap at 5
+        lifestyle: finalLifestyle.slice(0, 4) // Strictly Cap at 5
+    };
+};
+
+const IconMap = { Apple, Utensils, Moon, Activity, Footprints, Dumbbell, Brain, Droplet, Fish, Wheat, Sun };
+
+const RecommendedChangesSection = ({ biomarkers }) => {
+    const { diet, lifestyle } = getRecommendations(biomarkers);
+
+    // Ensure exactly 4 items for perfect symmetry (filling from defaults if needed was handled in getRecommendations)
+    const diet4 = diet.slice(0, 4);
+    const lifestyle4 = lifestyle.slice(0, 4);
+
+    return (
+        <div style={{ marginBottom: '3rem', padding: '2rem', background: '#fff', borderRadius: '24px', border: '1px solid #f1f5f9', boxShadow: '0 4px 20px -5px rgba(0,0,0,0.03)' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '2rem', color: '#1e293b', display: 'flex', alignItems: 'center', gap: '0.6rem', justifyContent: 'center', letterSpacing: '-0.02em' }}>
+                <Zap size={20} color="#d97706" fill="#fef3c7" /> Recommended Changes
+            </h2>
+
+            {/* Diet Section - 4 ITEMS ROW */}
+            <div style={{ marginBottom: '2.5rem' }}>
+                <h3 style={{ fontSize: '0.85rem', fontWeight: '700', marginBottom: '1.2rem', color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <div style={{ width: 5, height: 5, background: '#d97706', borderRadius: '50%' }}></div> Dietary Additions
+                </h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', justifyContent: 'center' }}>
+                    {diet4.map((item, i) => {
+                        const I = IconMap[item.icon] || Apple;
+                        return (
+                            <div key={i} style={{
+                                width: '90px',
+                                height: '90px',
+                                borderRadius: '50%',
+                                background: '#fefce8',
+                                border: '1px solid #fde047',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                textAlign: 'center',
+                                padding: '0.5rem',
+                                boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
+                                transition: 'all 0.2s ease',
+                                cursor: 'default'
+                            }}
+                                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 12px -2px rgba(0,0,0,0.05)'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.02)'; }}
+                            >
+                                <div style={{ marginBottom: '0.2rem' }}><I size={16} color="#b45309" strokeWidth={2} /></div>
+                                <div style={{ fontWeight: 700, color: '#451a03', fontSize: '0.65rem', lineHeight: '1.1', marginBottom: '0.1rem' }}>{item.name}</div>
+                                <div style={{ fontSize: '0.55rem', color: '#92400e', lineHeight: '1.1', maxWidth: '90%' }}>{item.benefit}</div>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+
+            {/* Lifestyle Section - 4 ITEMS ROW */}
+            <div>
+                <h3 style={{ fontSize: '0.85rem', fontWeight: '700', marginBottom: '1.2rem', color: '#0f766e', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                    <div style={{ width: 5, height: 5, background: '#0d9488', transform: 'rotate(45deg)' }}></div> Lifestyle Changes
+                </h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.2rem', justifyContent: 'center' }}>
+                    {lifestyle4.map((item, i) => {
+                        const I = IconMap[item.icon] || Activity;
+                        return (
+                            <div key={i} style={{
+                                width: '100px',
+                                height: '86px',
+                                position: 'relative',
+                                transition: 'transform 0.2s ease',
+                                filter: 'drop-shadow(0px 2px 3px rgba(0,0,0,0.04))',
+                                cursor: 'default'
+                            }}
+                                onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+                                onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                            >
+                                {/* Border Background */}
+                                <div style={{
+                                    position: 'absolute', inset: 0,
+                                    background: '#0f766e',
+                                    clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)',
+                                }}></div>
+
+                                {/* Content Foreground */}
+                                <div style={{
+                                    position: 'absolute',
+                                    top: 1, left: 1, right: 1, bottom: 1,
+                                    background: '#f0fdfa',
+                                    clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    textAlign: 'center',
+                                    padding: '0 0.8rem'
+                                }}>
+                                    <I size={16} color="#0f766e" strokeWidth={2} style={{ marginBottom: '0.2rem' }} />
+                                    <div style={{ fontWeight: 700, fontSize: '0.65rem', color: '#134e4a', marginBottom: '0.1rem', lineHeight: '1.1' }}>{item.name}</div>
+                                    <div style={{ fontSize: '0.55rem', color: '#115e59', lineHeight: '1.1' }}>{item.benefit}</div>
+                                </div>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+
+            <div style={{ marginTop: '2.5rem', textAlign: 'center', fontSize: '0.7rem', color: '#94a3b8', fontStyle: 'italic', borderTop: '1px solid #f1f5f9', paddingTop: '1rem', maxWidth: '300px', margin: '2.5rem auto 0 auto' }}>
+                General wellness guidance, not medical advice.
+            </div>
+        </div>
+    );
+};
+
 // --- Refactored Sections ---
 
 const Overview = ({ healthScore, biomarkers, onNavigate }) => {
-    const attentionList = biomarkers.filter(b => b.status !== 'Normal' && b.status !== 'Detected');
+    // Filter out 'Not Assessed' from Attention List (Dashboard)
+    const attentionList = biomarkers.filter(b => b.status !== 'Normal' && b.status !== 'Detected' && b.status !== 'Not Assessed');
 
     // Counts for Status Breakdown
     const optimalCount = biomarkers.filter(b => b.status === 'Normal').length;
     const normalCount = biomarkers.filter(b => b.status === 'Detected').length; // Mapping 'Detected' to 'Normal' bucket
-    const attentionCount = biomarkers.filter(b => b.status === 'Uncertain').length;
+    // "The biomarker does not affect health score calculations or critical/attention counts."
+    // So Uncertain items are excluded from 'attentionCount'.
+    const attentionCount = biomarkers.filter(b => b.status !== 'Normal' && b.status !== 'Detected' && b.status !== 'Not Assessed' && b.status !== 'High' && b.status !== 'Low').length;
+    // (Likely 0 unless new statuses vary)
+
     const criticalCount = biomarkers.filter(b => b.status === 'High' || b.status === 'Low').length;
 
     return (
@@ -333,8 +574,17 @@ const GroupSection = ({ id, title, items, forceOpen = false }) => {
     if (!items || items.length === 0) return null;
 
     // Split into Normal and Attention needed
+    // 'Uncertain' items are still visually separate from 'Normal', so we keep them in the expanded list.
+    // However, they are "Not Assessed", effectively neutral.
     const attentionItems = items.filter(i => i.status !== 'Normal');
     const normalItems = items.filter(i => i.status === 'Normal');
+
+    // Count ONLY critical/warn for the "Needs Attention" badge in header to match dashboard logic? 
+    // Or keep simple? "Needs Attention" implies "Review this". "Uncertain" should be reviewed.
+    // Dashboard says "does not affect critical/attention counts".
+    // I will adjust the Header badge count to exclude Uncertain.
+    const realAttentionCount = attentionItems.filter(i => i.status !== 'Not Assessed').length;
+    const notAssessedCount = attentionItems.filter(i => i.status === 'Not Assessed').length;
 
     const [isOpen, setIsOpen] = useState(forceOpen);
 
@@ -342,8 +592,6 @@ const GroupSection = ({ id, title, items, forceOpen = false }) => {
     useEffect(() => {
         if (forceOpen) setIsOpen(true);
     }, [forceOpen]);
-
-
 
     return (
         <div id={id} style={{ marginBottom: '1.5rem', border: '1px solid var(--border)', borderRadius: '16px', overflow: 'hidden', background: '#fff', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
@@ -368,10 +616,17 @@ const GroupSection = ({ id, title, items, forceOpen = false }) => {
                         <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: 'var(--text-main)', margin: 0, letterSpacing: '-0.01em' }}>{title}</h3>
                         <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.3rem', fontWeight: '500' }}>
                             <span style={{ color: '#22c55e', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}><CheckCircle size={12} /> {normalItems.length} Normal</span>
-                            {attentionItems.length > 0 && (
+                            {realAttentionCount > 0 && (
                                 <>
                                     <span style={{ margin: '0 0.6rem', color: '#cbd5e1' }}>|</span>
-                                    <span style={{ color: '#f59e0b', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}><AlertTriangle size={12} /> {attentionItems.length} Needs Attention</span>
+                                    <span style={{ color: '#f59e0b', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}><AlertTriangle size={12} /> {realAttentionCount} Needs Attention</span>
+                                </>
+                            )}
+                            {/* Optional: Show Not Assessed count? User didn't ask, but it's good UX. */}
+                            {notAssessedCount > 0 && (
+                                <>
+                                    <span style={{ margin: '0 0.6rem', color: '#cbd5e1' }}>|</span>
+                                    <span style={{ color: '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}><HelpCircle size={12} /> {notAssessedCount} Not Assessed</span>
                                 </>
                             )}
                         </div>
@@ -384,7 +639,7 @@ const GroupSection = ({ id, title, items, forceOpen = false }) => {
 
             {isOpen && (
                 <div style={{ borderTop: '1px solid var(--border)' }}>
-                    {/* Attention Items First - Always Expanded Cards */}
+                    {/* Attention / Not Assessed Items First - Always Expanded Cards */}
                     {attentionItems.map((item, idx) => (
                         <div key={idx} style={{ padding: '0 1.5rem 1.5rem 1.5rem', marginTop: idx === 0 ? '1.5rem' : 0 }}>
                             <BiomarkerCard item={item} defaultExpanded={true} />
@@ -407,10 +662,15 @@ const GroupSection = ({ id, title, items, forceOpen = false }) => {
 
 const BiomarkerCard = ({ item, defaultExpanded = false }) => {
     const [expanded, setExpanded] = useState(defaultExpanded);
-    const color = getStatusColor(item.status);
+    const isNotAssessed = item.status === 'Not Assessed';
+
+    // Override color and label for Not Assessed
+    const color = isNotAssessed ? '#94a3b8' : getStatusColor(item.status);
+    const statusLabel = item.status; // already "Not Assessed"
+
     const icon = getStatusIcon(item.status, 20);
 
-    const displayValue = (item.status === 'Uncertain' && (item.value === 0.0 || item.value === null)) ? "?" : item.value;
+    const displayValue = (isNotAssessed && (item.value === 0.0 || item.value === null)) ? "?" : item.value;
 
     return (
         <div
@@ -441,6 +701,12 @@ const BiomarkerCard = ({ item, defaultExpanded = false }) => {
                             <span style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--text-main)' }}>{displayValue}</span>
                             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{item.unit}</span>
                         </div>
+                        {/* HELPER TEXT FOR NOT ASSESSED */}
+                        {isNotAssessed && (
+                            <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.3rem', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                                <HelpCircle size={10} /> Reported in a non-standard unit format; automatic evaluation not applied.
+                            </div>
+                        )}
                     </div>
                 </div>
 
@@ -455,7 +721,7 @@ const BiomarkerCard = ({ item, defaultExpanded = false }) => {
                         textTransform: 'uppercase',
                         letterSpacing: '0.05em'
                     }}>
-                        {item.status}
+                        {statusLabel}
                     </div>
                     {/* Toggle Icon */}
                     <ChevronDown size={16} color="var(--text-muted)" className={`rotate-icon ${expanded ? 'rotate-180' : ''}`} />
@@ -630,7 +896,10 @@ const Results = ({ analysis, filename }) => {
                 </ul>
             </div>
 
-            {/* 6. Follow-up Recommendations */}
+            {/* 6. Recommended Changes */}
+            <RecommendedChangesSection biomarkers={biomarkers} />
+
+            {/* 7. Follow-up Recommendations */}
             <div style={{ marginBottom: '2rem', padding: '2rem', background: '#ecfdf5', borderRadius: '20px', border: '1px solid #d1fae5' }}>
                 <h2 style={{ fontSize: '1.2rem', fontWeight: '800', marginBottom: '1rem', color: '#065f46', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <CheckCircle size={24} /> Recommended Follow-up

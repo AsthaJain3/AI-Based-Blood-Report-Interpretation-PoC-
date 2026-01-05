@@ -61,6 +61,35 @@ const Report = () => {
                 {/* New Visual Overview Section */}
                 <BiomarkerVisualOverview biomarkers={analysis.biomarkers} />
 
+                {/* Debug Info Section */}
+                {analysis.debug_logs && analysis.debug_logs.length > 0 && (
+                    <div style={{ marginTop: '3rem', borderTop: '1px solid var(--border)', paddingTop: '2rem' }}>
+                        <details>
+                            <summary style={{ cursor: 'pointer', fontWeight: 'bold', color: 'var(--text-muted)' }}>
+                                Show Debug Logs
+                            </summary>
+                            <div style={{
+                                marginTop: '1rem',
+                                background: '#1e1e1e',
+                                color: '#d4d4d4',
+                                padding: '1rem',
+                                borderRadius: '8px',
+                                overflowX: 'auto',
+                                fontFamily: 'monospace',
+                                fontSize: '0.8rem',
+                                maxHeight: '500px',
+                                overflowY: 'auto'
+                            }}>
+                                {analysis.debug_logs.map((log, i) => (
+                                    <pre key={i} style={{ margin: 0, whiteSpace: 'pre-wrap', borderBottom: '1px solid #333', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
+                                        {log}
+                                    </pre>
+                                ))}
+                            </div>
+                        </details>
+                    </div>
+                )}
+
                 <div style={{ textAlign: 'center', marginTop: '3rem' }}>
                     <button onClick={() => navigate('/')} className="btn-primary" style={{ padding: '1rem 2rem' }}>
                         Upload Another Report
