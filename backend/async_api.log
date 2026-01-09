@@ -1,0 +1,470 @@
+nohup: ignoring input
+/home/ajain/.gemini/antigravity/scratch/blood_report_dev/backend/main_async.py:24: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Will watch for changes in these directories: ['/home/ajain/.gemini/antigravity/scratch/blood_report_dev/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8010 (Press CTRL+C to quit)
+INFO:     Started reloader process [67428] using WatchFiles
+INFO:     Started server process [67486]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55132 - "GET /api/v1/cbc/status/any HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:36956 - "GET /api/v1/cbc/status/job_17e42330522345159a53bb06a37b7087 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51828 - "GET / HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'test_async_flow.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [67486]
+WARNING:  WatchFiles detected changes in 'test_async_flow.py'. Reloading...
+INFO:     Started server process [70717]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55272 - "POST /api/v1/cbc/upload HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55200 - "GET / HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'test_async_flow.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70717]
+INFO:     Started server process [71076]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:42908 - "POST /api/v1/cbc/upload HTTP/1.1" 200 OK
+[Worker] Starting Job job_b8b67ef8ffe1486592c7bf339f570470
+[OCR] Processing PDF with pdfplumber...
+[OCR] PDF extraction done. Length: 894
+[OCR] Total Time: 0.06s
+[PARSE]
+biomarker=Hemoglobin
+parsed_candidates=[{'value': 11.5, 'unit': 'g/dL 13.0-17.0', 'type': 'relative'}]
+[SELECT]
+biomarker=Hemoglobin
+selected_value=11.5
+selected_unit="g/dL 13.0-17.0"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=WBC
+parsed_candidates=[{'value': 12500.0, 'unit': '/cumm 4000-11000', 'type': 'absolute'}]
+[SELECT]
+biomarker=WBC
+selected_value=12500.0
+selected_unit="/cumm 4000-11000"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Platelets
+parsed_candidates=[{'value': 250000.0, 'unit': 'lakh/cumm 1.5-4.5', 'type': 'relative'}]
+[SELECT]
+biomarker=Platelets
+selected_value=250000.0
+selected_unit="lakh/cumm 1.5-4.5"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Neutrophils
+parsed_candidates=[{'value': 80.0, 'unit': '% 40-75', 'type': 'relative'}]
+[SELECT]
+biomarker=Neutrophils
+selected_value=80.0
+selected_unit="% 40-75"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Lymphocytes
+parsed_candidates=[{'value': 15.0, 'unit': '% 20-45', 'type': 'relative'}]
+[SELECT]
+biomarker=Lymphocytes
+selected_value=15.0
+selected_unit="% 20-45"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Monocytes
+parsed_candidates=[{'value': 3.0, 'unit': '% 2-10', 'type': 'relative'}]
+[SELECT]
+biomarker=Monocytes
+selected_value=3.0
+selected_unit="% 2-10"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Eosinophils
+parsed_candidates=[{'value': 2.0, 'unit': '% 1-6', 'type': 'relative'}]
+[SELECT]
+biomarker=Eosinophils
+selected_value=2.0
+selected_unit="% 1-6"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Basophils
+parsed_candidates=[{'value': 0.0, 'unit': '% 0-1', 'type': 'relative'}]
+[SELECT]
+biomarker=Basophils
+selected_value=0.0
+selected_unit="% 0-1"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Fasting Glucose
+parsed_candidates=[{'value': 110.0, 'unit': 'mg/dL 70-100HbA1c 6.2 % < 5.7', 'type': 'relative'}]
+[SELECT]
+biomarker=Fasting Glucose
+selected_value=110.0
+selected_unit="mg/dL 70-100HbA1c 6.2 % < 5.7"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=HbA1c
+parsed_candidates=[{'value': 6.2, 'unit': '% < 5.7', 'type': 'relative'}]
+[SELECT]
+biomarker=HbA1c
+selected_value=6.2
+selected_unit="% < 5.7"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Total Cholesterol
+parsed_candidates=[{'value': 210.0, 'unit': 'mg/dL < 200', 'type': 'relative'}]
+[SELECT]
+biomarker=Total Cholesterol
+selected_value=210.0
+selected_unit="mg/dL < 200"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=LDL
+parsed_candidates=[{'value': 0.0, 'unit': 'mg/dL < 100', 'type': 'relative'}]
+[SELECT]
+biomarker=LDL
+selected_value=0.0
+selected_unit="mg/dL < 100"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=HDL
+parsed_candidates=[{'value': 5.0, 'unit': 'mg/dL > 40', 'type': 'relative'}]
+[SELECT]
+biomarker=HDL
+selected_value=5.0
+selected_unit="mg/dL > 40"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Triglycerides
+parsed_candidates=[{'value': 160.0, 'unit': 'mg/dL < 150', 'type': 'relative'}]
+[SELECT]
+biomarker=Triglycerides
+selected_value=160.0
+selected_unit="mg/dL < 150"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=TSH
+parsed_candidates=[{'value': 2.5, 'unit': 'uIU/mL 0.4-4.0', 'type': 'relative'}]
+[SELECT]
+biomarker=TSH
+selected_value=2.5
+selected_unit="uIU/mL 0.4-4.0"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=RBC
+parsed_candidates=[{'value': 4.8, 'unit': 'million/cumm 4.5-5.5', 'type': 'relative'}]
+[SELECT]
+biomarker=RBC
+selected_value=4.8
+selected_unit="million/cumm 4.5-5.5"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=MCV
+parsed_candidates=[{'value': 85.0, 'unit': 'fL 80-100', 'type': 'relative'}]
+[SELECT]
+biomarker=MCV
+selected_value=85.0
+selected_unit="fL 80-100"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=MCH
+parsed_candidates=[{'value': 28.0, 'unit': 'pg 27-32', 'type': 'relative'}]
+[SELECT]
+biomarker=MCH
+selected_value=28.0
+selected_unit="pg 27-32"
+selected_type="unknown"
+selection_reason="single valid mode found"
+[PARSE]
+biomarker=Urea
+parsed_candidates=[{'value': 25.0, 'unit': 'mg/dL 15-40', 'type': 'relative'}, {'value': 25.0, 'unit': 'mg/dL 15-40', 'type': 'relative'}]
+[SELECT]
+biomarker=Urea
+selected_value=25.0
+selected_unit="mg/dL 15-40"
+selected_type="unknown"
+selection_reason="absolute preferred"
+[PARSE]
+biomarker=Creatinine
+parsed_candidates=[{'value': 0.9, 'unit': 'mg/dL 0.6-1.2', 'type': 'relative'}, {'value': 0.9, 'unit': 'mg/dL 0.6-1.2', 'type': 'relative'}]
+[SELECT]
+biomarker=Creatinine
+selected_value=0.9
+selected_unit="mg/dL 0.6-1.2"
+selected_type="unknown"
+selection_reason="absolute preferred"
+[UNIT-RESOLUTION] biomarker=Hemoglobin value=11.5 raw_unit="g/dL 13.0-17.0" resolved_mode="g/dL"
+[RANGE]
+biomarker=Hemoglobin
+range_min=12.0
+range_max=16.5
+range_unit="g/dL"
+[FINAL-CLASSIFY] biomarker=Hemoglobin value=11.5 unit=g/dL 13.0-17.0 mode=g/dL range=12.0-16.5
+[SEMANTIC]
+biomarker=Hemoglobin
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Low"
+[UNIT-RESOLUTION] biomarker=WBC value=12500.0 raw_unit="/cumm 4000-11000" resolved_mode="cells/cumm"
+[RANGE]
+biomarker=WBC
+range_min=4000.0
+range_max=11000.0
+range_unit="cells/cumm"
+[FINAL-CLASSIFY] biomarker=WBC value=12500.0 unit=/cumm 4000-11000 mode=cells/cumm range=4000.0-11000.0
+[SEMANTIC]
+biomarker=WBC
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=Platelets value=250000.0 raw_unit="lakh/cumm 1.5-4.5" resolved_mode="Lakh/cumm"
+[RANGE]
+biomarker=Platelets
+range_min=1.5
+range_max=4.5
+range_unit="Lakh/cumm"
+[FINAL-CLASSIFY] biomarker=Platelets value=250000.0 unit=lakh/cumm 1.5-4.5 mode=Lakh/cumm range=1.5-4.5
+[SEMANTIC]
+biomarker=Platelets
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=Neutrophils value=80.0 raw_unit="% 40-75" resolved_mode="%"
+[RANGE]
+biomarker=Neutrophils
+range_min=40.0
+range_max=75.0
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=Neutrophils value=80.0 unit=% 40-75 mode=% range=40.0-75.0
+[SEMANTIC]
+biomarker=Neutrophils
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=Lymphocytes value=15.0 raw_unit="% 20-45" resolved_mode="%"
+[RANGE]
+biomarker=Lymphocytes
+range_min=20.0
+range_max=45.0
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=Lymphocytes value=15.0 unit=% 20-45 mode=% range=20.0-45.0
+[SEMANTIC]
+biomarker=Lymphocytes
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Low"
+[UNIT-RESOLUTION] biomarker=Monocytes value=3.0 raw_unit="% 2-10" resolved_mode="%"
+[RANGE]
+biomarker=Monocytes
+range_min=2.0
+range_max=10.0
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=Monocytes value=3.0 unit=% 2-10 mode=% range=2.0-10.0
+[SEMANTIC]
+biomarker=Monocytes
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=Eosinophils value=2.0 raw_unit="% 1-6" resolved_mode="%"
+[RANGE]
+biomarker=Eosinophils
+range_min=1.0
+range_max=6.0
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=Eosinophils value=2.0 unit=% 1-6 mode=% range=1.0-6.0
+[SEMANTIC]
+biomarker=Eosinophils
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=Basophils value=0.0 raw_unit="% 0-1" resolved_mode="%"
+[RANGE]
+biomarker=Basophils
+range_min=0.0
+range_max=1.0
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=Basophils value=0.0 unit=% 0-1 mode=% range=0.0-1.0
+[SEMANTIC]
+biomarker=Basophils
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=Fasting Glucose value=110.0 raw_unit="mg/dL 70-100HbA1c 6.2 % < 5.7" resolved_mode="mg/dL"
+[RANGE]
+biomarker=Fasting Glucose
+range_min=70.0
+range_max=100.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=Fasting Glucose value=110.0 unit=mg/dL 70-100HbA1c 6.2 % < 5.7 mode=mg/dL range=70.0-100.0
+[SEMANTIC]
+biomarker=Fasting Glucose
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=HbA1c value=6.2 raw_unit="% < 5.7" resolved_mode="%"
+[RANGE]
+biomarker=HbA1c
+range_min=4.0
+range_max=5.7
+range_unit="%"
+[FINAL-CLASSIFY] biomarker=HbA1c value=6.2 unit=% < 5.7 mode=% range=4.0-5.7
+[SEMANTIC]
+biomarker=HbA1c
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=Total Cholesterol value=210.0 raw_unit="mg/dL < 200" resolved_mode="mg/dL"
+[RANGE]
+biomarker=Total Cholesterol
+range_min=0.0
+range_max=200.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=Total Cholesterol value=210.0 unit=mg/dL < 200 mode=mg/dL range=0.0-200.0
+[SEMANTIC]
+biomarker=Total Cholesterol
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=LDL value=0.0 raw_unit="mg/dL < 100" resolved_mode="mg/dL"
+[RANGE]
+biomarker=LDL
+range_min=0.0
+range_max=100.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=LDL value=0.0 unit=mg/dL < 100 mode=mg/dL range=0.0-100.0
+[SEMANTIC]
+biomarker=LDL
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=HDL value=5.0 raw_unit="mg/dL > 40" resolved_mode="mg/dL"
+[RANGE]
+biomarker=HDL
+range_min=40.0
+range_max=100.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=HDL value=5.0 unit=mg/dL > 40 mode=mg/dL range=40.0-100.0
+[SEMANTIC]
+biomarker=HDL
+classification_type=directional
+reason="Strict comparison against system range"
+status="Low"
+[UNIT-RESOLUTION] biomarker=Triglycerides value=160.0 raw_unit="mg/dL < 150" resolved_mode="mg/dL"
+[RANGE]
+biomarker=Triglycerides
+range_min=0.0
+range_max=150.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=Triglycerides value=160.0 unit=mg/dL < 150 mode=mg/dL range=0.0-150.0
+[SEMANTIC]
+biomarker=Triglycerides
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="High"
+[UNIT-RESOLUTION] biomarker=TSH value=2.5 raw_unit="uIU/mL 0.4-4.0" resolved_mode="uIU/mL"
+[RANGE]
+biomarker=TSH
+range_min=0.4
+range_max=4.0
+range_unit="uIU/mL"
+[FINAL-CLASSIFY] biomarker=TSH value=2.5 unit=uIU/mL 0.4-4.0 mode=uIU/mL range=0.4-4.0
+[SEMANTIC]
+biomarker=TSH
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=RBC value=4.8 raw_unit="million/cumm 4.5-5.5" resolved_mode="million/cumm"
+[RANGE]
+biomarker=RBC
+range_min=3.8
+range_max=5.8
+range_unit="million/cumm"
+[FINAL-CLASSIFY] biomarker=RBC value=4.8 unit=million/cumm 4.5-5.5 mode=million/cumm range=3.8-5.8
+[SEMANTIC]
+biomarker=RBC
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=MCV value=85.0 raw_unit="fL 80-100" resolved_mode="fL"
+[RANGE]
+biomarker=MCV
+range_min=80.0
+range_max=96.0
+range_unit="fL"
+[FINAL-CLASSIFY] biomarker=MCV value=85.0 unit=fL 80-100 mode=fL range=80.0-96.0
+[SEMANTIC]
+biomarker=MCV
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=MCH value=28.0 raw_unit="pg 27-32" resolved_mode="pg"
+[RANGE]
+biomarker=MCH
+range_min=27.0
+range_max=32.0
+range_unit="pg"
+[FINAL-CLASSIFY] biomarker=MCH value=28.0 unit=pg 27-32 mode=pg range=27.0-32.0
+[SEMANTIC]
+biomarker=MCH
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=Urea value=25.0 raw_unit="mg/dL 15-40" resolved_mode="mg/dL"
+[RANGE]
+biomarker=Urea
+range_min=15.0
+range_max=45.0
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=Urea value=25.0 unit=mg/dL 15-40 mode=mg/dL range=15.0-45.0
+[SEMANTIC]
+biomarker=Urea
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[UNIT-RESOLUTION] biomarker=Creatinine value=0.9 raw_unit="mg/dL 0.6-1.2" resolved_mode="mg/dL"
+[RANGE]
+biomarker=Creatinine
+range_min=0.6
+range_max=1.2
+range_unit="mg/dL"
+[FINAL-CLASSIFY] biomarker=Creatinine value=0.9 unit=mg/dL 0.6-1.2 mode=mg/dL range=0.6-1.2
+[SEMANTIC]
+biomarker=Creatinine
+classification_type=simple_range
+reason="Strict comparison against system range"
+status="Normal"
+[Worker] Generating PDF for Job job_b8b67ef8ffe1486592c7bf339f570470
+[Worker] Job job_b8b67ef8ffe1486592c7bf339f570470 Completed
+INFO:     127.0.0.1:42914 - "GET /api/v1/cbc/status/job_b8b67ef8ffe1486592c7bf339f570470 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "GET /api/v1/cbc/download/job_b8b67ef8ffe1486592c7bf339f570470 HTTP/1.1" 200 OK
+                                      INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [67293]
+INFO:     Stopping reloader process [66131]
